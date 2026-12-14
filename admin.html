@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Mini CMS — Quasitor Nexus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-page">
+  <!-- Navigasi Admin -->
+  <nav class="site-nav" aria-label="Navigasi Admin">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z" fill="#FFFFFF" />
+          </svg>
+        </span>
+        <span class="nav-brand-text">
+          <span class="nav-brand-name">Quasitor Nexus</span>
+          <span class="nav-brand-sub">Admin Console</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">PORTFOLIO</a></li>
+        <li><a href="index.html#portfolio-section">NEWSROOM</a></li>
+        <li><a href="admin.html" class="is-active">ADMIN</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="index.html" class="btn btn-primary btn-sm nav-cta">LIHAT SITUS &rarr;</a>
+        <span class="nav-grid" aria-hidden="true">&#8942;&#8942;&#8942;</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Marquee Ticker -->
+  <div class="marquee" aria-label="Status console">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>&bull; ADMIN CONSOLE</span>
+        <span>&bull; MINI CMS</span>
+        <span>&bull; TAMBAH KONTEN</span>
+        <span>&bull; HAPUS KONTEN</span>
+        <span>&bull; KEMBALI KE PORTOFOLIO</span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span>&bull; ADMIN CONSOLE</span>
+        <span>&bull; MINI CMS</span>
+        <span>&bull; TAMBAH KONTEN</span>
+        <span>&bull; HAPUS KONTEN</span>
+        <span>&bull; KEMBALI KE PORTOFOLIO</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container admin-main">
+    <!-- Section Login (Tampil jika BELUM login) -->
+    <section id="login-section" class="auth-box window">
+      <div class="window-bar">
+        <span class="window-controls" aria-hidden="true">&#9675; &#9634; &#9746;</span>
+        <span class="window-title">AUTH / ADMIN LOGIN</span>
+        <span class="window-expand" aria-hidden="true">&#8599;</span>
+      </div>
+      <div class="auth-body">
+        <h1>Admin Login</h1>
+        <p class="subtitle">Masuk untuk mengelola The Quasitor's Newsroom.</p>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">EMAIL</label>
+            <input type="email" id="login-email" required placeholder="admin@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">PASSWORD</label>
+            <input type="password" id="login-password" required placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" />
+          </div>
+          <p id="login-error" class="error-text hidden"></p>
+          <button type="submit" id="login-submit-btn" class="btn btn-primary">MASUK &rarr;</button>
+        </form>
+        <p class="back-link-wrap">
+          <a href="index.html" class="cta-line-link">&larr; KEMBALI KE PORTOFOLIO</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Dashboard Mini CMS (Tampil jika SUDAH login) -->
+    <section id="cms-dashboard" class="hidden">
+      <header class="dashboard-header">
+        <div>
+          <h1>Dashboard Mini CMS</h1>
+          <a href="index.html" id="back-to-portfolio-link" class="cta-line-link">LIHAT PORTOFOLIO PUBLIK &rarr;</a>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-danger">LOGOUT</button>
+      </header>
+
+      <div class="cms-grid">
+        <!-- Form Tambah Konten (Create) -->
+        <section class="cms-panel window">
+          <div class="window-bar">
+            <span class="window-controls" aria-hidden="true">&#9675; &#9634; &#9746;</span>
+            <span class="window-title">CREATE / TAMBAH KONTEN</span>
+            <span class="window-expand" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="panel-body">
+            <form id="add-content-form">
+              <div class="form-group">
+                <label for="content-title">JUDUL</label>
+                <input type="text" id="content-title" required placeholder="Judul karya atau catatan..." />
+              </div>
+              <div class="form-group">
+                <label for="content-category">KATEGORI</label>
+                <input type="text" id="content-category" required placeholder="Contoh: Android Development, Geopolitik &amp; Ekonomi" />
+              </div>
+              <div class="form-group">
+                <label for="content-image-url">URL GAMBAR (OPSIONAL)</label>
+                <input type="url" id="content-image-url" placeholder="https://..." />
+              </div>
+              <div class="form-group">
+                <label for="content-summary">RINGKASAN SINGKAT</label>
+                <textarea id="content-summary" rows="2" required placeholder="Ringkasan singkat untuk card..."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="content-content">ISI LENGKAP</label>
+                <textarea id="content-content" rows="5" required placeholder="Isi lengkap karya atau artikel..."></textarea>
+              </div>
+              <button type="submit" id="add-content-btn" class="btn btn-primary btn-block">SIMPAN KONTEN &rarr;</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Daftar Kelola & Hapus Konten (Read & Delete) -->
+        <section class="cms-panel window">
+          <div class="window-bar">
+            <span class="window-controls" aria-hidden="true">&#9675; &#9634; &#9746;</span>
+            <span class="window-title">READ + DELETE / DAFTAR KONTEN</span>
+            <span class="window-expand" aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="panel-body">
+            <div id="admin-content-list" class="admin-list">
+              <!-- Diisi secara dinamis oleh app.js -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
