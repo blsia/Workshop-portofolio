@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Al Fatih — Quasitor Nexus</title>
+  <meta
+    name="description"
+    content="The Quasitor's Newsroom — portofolio Muhammad Al Fatih (Quasitor Nexus): Android development, data engineering, dan catatan geopolitik."
+  />
+  <meta name="theme-color" content="#4F35F3" />
+  <title>Muhammad Al Fatih — The Quasitor's Newsroom</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%234F35F3'/%3E%3Cpath d='M9 3h6v6h6v6h-6v6H9v-6H3V9h6z' fill='white'/%3E%3C/svg%3E"
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -29,7 +38,7 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="#hero-section" class="is-active">HOME</a></li>
+        <li><a href="#hero-section" class="is-active" aria-current="page">HOME</a></li>
         <li><a href="#pillars-section">PILAR</a></li>
         <li><a href="#portfolio-section">NEWSROOM</a></li>
         <li><a href="#manifesto-section">MANIFESTO</a></li>
@@ -42,41 +51,67 @@
           rel="noopener noreferrer"
           class="btn btn-primary btn-sm nav-cta"
         >CONTACT &rarr;</a>
-        <span class="nav-grid" aria-hidden="true">&#8942;&#8942;&#8942;</span>
+        <span class="nav-grid" aria-hidden="true">
+          <svg viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="3" cy="3" r="1.6" />
+            <circle cx="9" cy="3" r="1.6" />
+            <circle cx="15" cy="3" r="1.6" />
+            <circle cx="3" cy="9" r="1.6" />
+            <circle cx="9" cy="9" r="1.6" />
+            <circle cx="15" cy="9" r="1.6" />
+            <circle cx="3" cy="15" r="1.6" />
+            <circle cx="9" cy="15" r="1.6" />
+            <circle cx="15" cy="15" r="1.6" />
+          </svg>
+        </span>
       </div>
     </div>
   </nav>
 
   <!-- 2. Marquee Ticker -->
-  <div class="marquee" aria-label="Keahlian utama">
+  <div class="marquee" aria-label="Ticker The Quasitor's Newsroom">
     <div class="marquee-track">
       <div class="marquee-group">
-        <span>&bull; ANDROID DEVELOPMENT</span>
-        <span>&bull; KOTLIN &amp; COMPOSE</span>
-        <span>&bull; DATA ENGINEERING</span>
-        <span>&bull; GEOPOLITIK &amp; EKONOMI</span>
-        <span>&bull; CREATIVE CODING</span>
+        <span>&bull; THE QUASITOR'S NEWSROOM</span>
+        <span>&bull; GEOPOLITIK &amp; ENERGI GLOBAL</span>
+        <span>&bull; EKONOMI &amp; KEBIJAKAN TEKNOLOGI</span>
+        <span>&bull; ANDROID / KOTLIN</span>
+        <span>&bull; COMPOSE MULTIPLATFORM</span>
+        <span>&bull; DATA &amp; SAAS</span>
       </div>
       <div class="marquee-group" aria-hidden="true">
-        <span>&bull; ANDROID DEVELOPMENT</span>
-        <span>&bull; KOTLIN &amp; COMPOSE</span>
-        <span>&bull; DATA ENGINEERING</span>
-        <span>&bull; GEOPOLITIK &amp; EKONOMI</span>
-        <span>&bull; CREATIVE CODING</span>
+        <span>&bull; THE QUASITOR'S NEWSROOM</span>
+        <span>&bull; GEOPOLITIK &amp; ENERGI GLOBAL</span>
+        <span>&bull; EKONOMI &amp; KEBIJAKAN TEKNOLOGI</span>
+        <span>&bull; ANDROID / KOTLIN</span>
+        <span>&bull; COMPOSE MULTIPLATFORM</span>
+        <span>&bull; DATA &amp; SAAS</span>
       </div>
     </div>
   </div>
 
   <!-- 3. Hero Section -->
   <header id="hero-section" class="hero">
+    <svg
+      class="hero-crosshair"
+      viewBox="0 0 48 48"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path d="M24 2v14M24 32v14M2 24h14M32 24h14" />
+      <rect x="20" y="20" width="8" height="8" />
+      <circle cx="24" cy="24" r="1.5" fill="currentColor" stroke="none" />
+    </svg>
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="hero-eyebrow">Quasitor Nexus // Portfolio 2026</span>
         <h1 id="owner-name" class="hero-title">
           <span>Muhammad</span>
           <span>Al Fatih</span>
         </h1>
-        <p class="hero-role">Calon Android Developer &amp; Data Engineer</p>
+        <p class="hero-role">Quasitor Nexus &mdash; Calon Android Developer &amp; Data Engineer</p>
         <p id="hero-hook" class="hero-bio">
           Saya adalah Quasitor Nexus, siswa RPL yang suka melihat berita perkembangan teknologi dan
           geopolitik, serta sedang melatih diri membangun aplikasi Android yang rapi, bermanfaat, dan
@@ -90,6 +125,12 @@
             rel="noopener noreferrer"
             class="btn btn-secondary"
           >GITHUB &#8599;</a>
+          <a
+            href="https://instagram.com/mhmmd.aalfatih"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >INSTAGRAM &#8599;</a>
         </div>
       </div>
 
@@ -103,13 +144,30 @@
           </div>
           <div class="window-body">
             <div class="operator-row">
-              <img
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80"
-                alt="Potret Muhammad Al Fatih"
-                class="operator-photo"
-              />
+              <svg
+                class="operator-visual"
+                viewBox="0 0 80 80"
+                role="img"
+                aria-label="Ilustrasi kamera, mikrofon, dan headphone jurnalis"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect width="80" height="80" fill="#D4FF00" />
+                <rect x="8" y="26" width="34" height="22" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2" />
+                <rect x="14" y="20" width="12" height="6" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2" />
+                <rect x="12" y="30" width="12" height="10" fill="#5B3DF5" stroke="#0A0A0A" stroke-width="2" />
+                <circle cx="34" cy="37" r="6" fill="#0A0A0A" />
+                <circle cx="34" cy="37" r="2.5" fill="#D4FF00" />
+                <rect x="53" y="16" width="9" height="18" rx="4.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2" />
+                <path d="M49 30v2a8.5 8.5 0 0 0 17 0v-2" fill="none" stroke="#0A0A0A" stroke-width="2" />
+                <path d="M57.5 41v7M52 48h11" fill="none" stroke="#0A0A0A" stroke-width="2" />
+                <path d="M10 62v-5a11 11 0 0 1 22 0v5" fill="none" stroke="#0A0A0A" stroke-width="2" />
+                <rect x="6" y="59" width="8" height="11" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2" />
+                <rect x="28" y="59" width="8" height="11" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2" />
+                <rect x="48" y="56" width="24" height="15" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2" />
+                <text x="60" y="67" text-anchor="middle" font-family="'Space Mono', monospace" font-size="8" font-weight="700" fill="#0A0A0A">PRESS</text>
+              </svg>
               <div>
-                <span class="operator-label">Operator</span>
+                <span class="operator-label">Quasitor</span>
                 <strong class="operator-name">Muhammad Al Fatih</strong>
                 <span class="operator-meta">SMK RPL // Android &amp; Data</span>
               </div>
@@ -152,12 +210,12 @@
         </aside>
 
         <!-- Tech Stack Strip -->
-        <div class="tech-strip" aria-label="Tech stack">
+        <div class="tech-strip" aria-label="Tech stack: Google, Kotlin, Jetpack Compose, Supabase">
           <span class="tech-label">TECH STACK</span>
+          <span class="tech-cell">Google</span>
           <span class="tech-cell">Kotlin</span>
           <span class="tech-cell">Compose</span>
           <span class="tech-cell">Supabase</span>
-          <span class="tech-cell">GitHub</span>
           <span class="tech-arrow" aria-hidden="true">&#8599;</span>
         </div>
       </div>
@@ -168,72 +226,93 @@
     <!-- 4. Section 3 Pilar -->
     <section id="pillars-section" class="section">
       <div class="container">
-        <header class="section-head">
-          <p class="section-kicker">Interdisciplinary Foundations</p>
-          <h2>3 Pilar Minat &amp; Keahlian</h2>
-          <span class="section-rule" aria-hidden="true"></span>
-        </header>
+        <h2 class="sr-only">3 Pilar Minat &amp; Keahlian</h2>
 
-        <div id="pillars-grid" class="grid-3">
-          <article class="card window pillar-card">
+        <div class="pillars-bento">
+          <article class="window pillar-feature">
             <div class="window-bar">
               <span class="window-controls" aria-hidden="true">&#9675; &#9634; &#9746;</span>
-              <span class="window-title">PILLAR 01</span>
+              <span class="window-title">PILLAR / TECHNOLOGY</span>
               <span class="window-expand" aria-hidden="true">&#8599;</span>
             </div>
-            <div class="pillar-body">
-              <span class="pillar-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2">
-                  <circle cx="12" cy="12" r="6" />
-                  <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
-                </svg>
-              </span>
-              <h3>The Seeker of Technology</h3>
-              <p>
-                Mengikuti perkembangan teknologi yang cepat lewat Android development, seperti Kotlin
-                Multiplatform dan Compose Multiplatform.
-              </p>
+            <div class="pillar-feature-body">
+              <div class="pillar-feature-top">
+                <span class="pillar-feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2">
+                    <circle cx="12" cy="12" r="6" />
+                    <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>The Seeker of Technology</h3>
+                  <p>
+                    Mengikuti perkembangan teknologi yang cepat lewat Android development, seperti
+                    Kotlin Multiplatform dan Compose Multiplatform.
+                  </p>
+                </div>
+              </div>
+              <div class="pillar-tags" aria-label="Teknologi yang dipelajari">
+                <span class="pillar-tag is-accent">Kotlin Multiplatform</span>
+                <span class="pillar-tag">Compose Multiplatform</span>
+              </div>
             </div>
           </article>
 
-          <article class="card window pillar-card">
+          <article class="window pillar-feature">
             <div class="window-bar">
               <span class="window-controls" aria-hidden="true">&#9675; &#9634; &#9746;</span>
-              <span class="window-title">PILLAR 02</span>
+              <span class="window-title">PILLAR / WORLD</span>
               <span class="window-expand" aria-hidden="true">&#8599;</span>
             </div>
-            <div class="pillar-body">
-              <span class="pillar-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
-                </svg>
-              </span>
-              <h3>Vision of World</h3>
-              <p>
-                Melihat dan mendengarkan berita tentang ekonomi, geopolitik, dan isu global untuk
-                membaca perubahan pekerjaan serta aspek hidup.
-              </p>
+            <div class="pillar-feature-body">
+              <div class="pillar-feature-top">
+                <span class="pillar-feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>Vision of World</h3>
+                  <p>
+                    Melihat dan mendengarkan berita tentang ekonomi, geopolitik, dan isu global untuk
+                    membaca perubahan pekerjaan serta aspek hidup.
+                  </p>
+                </div>
+              </div>
+              <div class="pillar-tags" aria-label="Topik yang dipantau">
+                <span class="pillar-tag is-accent">Geopolitik</span>
+                <span class="pillar-tag">Ekonomi</span>
+              </div>
             </div>
           </article>
 
-          <article class="card window pillar-card">
+          <article class="window pillar-feature">
             <div class="window-bar">
               <span class="window-controls" aria-hidden="true">&#9675; &#9634; &#9746;</span>
-              <span class="window-title">PILLAR 03</span>
+              <span class="window-title">PILLAR / COMMITMENT</span>
               <span class="window-expand" aria-hidden="true">&#8599;</span>
             </div>
-            <div class="pillar-body">
-              <span class="pillar-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2">
-                  <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" />
-                </svg>
-              </span>
-              <h3>Commitment to Me</h3>
-              <p>
-                Lulus SMK dengan skill fullstack Android developer (Backend &amp; Frontend teknologi
-                terbaru) untuk membangun aplikasi Android yang lebih baik hingga menciptakan SaaS.
-              </p>
+            <div class="pillar-feature-body">
+              <div class="pillar-feature-top">
+                <span class="pillar-feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2">
+                    <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>Commitment to Me</h3>
+                  <p>
+                    Lulus SMK dengan skill fullstack Android developer (Backend &amp; Frontend
+                    teknologi terbaru) untuk membangun aplikasi Android yang lebih baik hingga
+                    menciptakan SaaS.
+                  </p>
+                </div>
+              </div>
+              <div class="pillar-tags" aria-label="Target keahlian">
+                <span class="pillar-tag is-accent">Fullstack Android</span>
+                <span class="pillar-tag">SaaS</span>
+              </div>
             </div>
           </article>
         </div>
@@ -243,16 +322,12 @@
     <!-- 5. Galeri / Daftar Konten Dinamis (Read) -->
     <section id="portfolio-section" class="section">
       <div class="container">
-        <header class="section-head">
-          <p class="section-kicker">Selected Dispatches &amp; Case Archive</p>
-          <h2>The Quasitor's Newsroom</h2>
-          <span class="section-rule" aria-hidden="true"></span>
-        </header>
+        <h2 class="sr-only">The Quasitor's Newsroom</h2>
 
         <div class="window window-featured">
           <div class="window-bar">
             <span class="window-controls" aria-hidden="true">&#9675; &#9634; &#9746;</span>
-            <span class="window-title">FEATURED PROJECTS</span>
+            <span class="window-title">THE QUASITOR'S NEWSROOM</span>
             <span class="window-expand" aria-hidden="true">&#8599;</span>
           </div>
           <div class="featured-body">
@@ -344,11 +419,15 @@
     <!-- 6. Section Manifesto, CTA & Milestone -->
     <section id="manifesto-section" class="section">
       <div class="container">
-        <header class="section-head">
-          <p class="section-kicker">About the Author &amp; Philosophy</p>
-          <h2>Blueprint Dulu, Baru Kode</h2>
-          <span class="section-rule" aria-hidden="true"></span>
-        </header>
+        <h2 class="sr-only">Manifesto</h2>
+
+        <figure class="manifesto-banner">
+          <blockquote id="manifesto-quote">
+            Rancang dengan teliti, bangun untuk bertahan. Saya lebih suka menghabiskan waktu di
+            blueprint daripada memperbaiki fondasi yang retak di kemudian hari.
+          </blockquote>
+          <figcaption>Muhammad Al Fatih // Quasitor Nexus</figcaption>
+        </figure>
 
         <div class="bottom-grid">
           <!-- Timeline / Fokus -->
@@ -408,17 +487,15 @@
               <path d="M8 40h64M40 8v64" opacity="0.4" />
             </svg>
 
-            <span class="cta-label">
-              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M2 1.5 13.5 8 8 9.2 6.3 14.5 2 1.5z" />
-              </svg>
-              Next Project
-            </span>
-            <h3>Let's Build Together</h3>
-            <blockquote id="manifesto-quote" class="manifesto-quote">
-              &ldquo;Rancang dengan teliti, bangun untuk bertahan. Saya lebih suka menghabiskan waktu di
-              blueprint daripada memperbaiki fondasi yang retak di kemudian hari.&rdquo;
-            </blockquote>
+            <div class="cta-head">
+              <span class="cta-cursor" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M2 1.5 13.5 8 8 9.2 6.3 14.5 2 1.5z" />
+                </svg>
+              </span>
+              <h3>Let's Build Together</h3>
+            </div>
+            <p class="cta-note">Terbuka untuk kolaborasi, diskusi, dan proyek Android berikutnya.</p>
             <a
               href="https://instagram.com/mhmmd.aalfatih"
               target="_blank"
@@ -428,20 +505,22 @@
           </div>
 
           <!-- Neon Milestone Window -->
-          <aside class="window window-neon" aria-label="Update terbaru">
+          <aside class="window window-neon" aria-label="Target dan milestone">
             <div class="window-bar">
-              <span class="window-title">LATEST UPDATE / MILESTONE</span>
+              <span class="window-title">GOAL / MILESTONE</span>
               <span class="window-controls" aria-hidden="true">&#8212; &#9634; &times;</span>
             </div>
             <div class="neon-body">
-              <span class="rocket" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2">
-                  <path d="M12 2c4 3 5 8 3 12l-3 4-3-4C7 10 8 5 12 2z" />
-                  <circle cx="12" cy="8" r="1.5" />
-                  <path d="M8 16l-2 4 4-2M16 16l2 4-4-2" />
-                </svg>
-              </span>
-              <h3>Target Lulus SMK</h3>
+              <div class="neon-head">
+                <span class="rocket" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2">
+                    <path d="M12 2c4 3 5 8 3 12l-3 4-3-4C7 10 8 5 12 2z" />
+                    <circle cx="12" cy="8" r="1.5" />
+                    <path d="M8 16l-2 4 4-2M16 16l2 4-4-2" />
+                  </svg>
+                </span>
+                <h3>Target Lulus SMK</h3>
+              </div>
               <p>
                 Lulus SMK dengan skill fullstack Android developer (Backend &amp; Frontend teknologi
                 terbaru) untuk membangun aplikasi Android yang lebih baik hingga menciptakan SaaS.
@@ -534,10 +613,20 @@
         <div class="footer-col footer-news">
           <h4>Stay Updated</h4>
           <p>The Quasitor's Dispatch &mdash; berita dunia sebagai kanvas, baris kode Android sebagai lensa.</p>
-          <form class="newsletter-form" onsubmit="event.preventDefault(); this.reset();">
-            <input type="email" placeholder="Your email address" aria-label="Email address" required />
+          <form id="newsletter-form" class="newsletter-form">
+            <input
+              type="email"
+              name="email"
+              placeholder="Your email address"
+              aria-label="Email address"
+              autocomplete="email"
+              required
+            />
             <button type="submit" aria-label="Kirim">&rarr;</button>
           </form>
+          <p id="newsletter-status" class="newsletter-status" aria-live="polite">
+            Belum terhubung ke layanan email. Hubungi via Instagram untuk kontak.
+          </p>
         </div>
       </div>
     </div>
@@ -545,7 +634,7 @@
 
   <!-- Modal Detail Konten -->
   <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-content">
+    <div class="modal-content" tabindex="-1">
       <button id="close-modal-btn" class="modal-close" aria-label="Tutup modal">&times;</button>
       <img id="modal-image" src="https://placehold.co/600x400" alt="Gambar sampul" />
       <span id="modal-category" class="badge">KATEGORI</span>

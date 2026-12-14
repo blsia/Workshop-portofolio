@@ -57,6 +57,7 @@ function saveDummyPortfolios(items) {
 }
 
 let portfolioItems = loadDummyPortfolios();
+let lastModalTrigger = null;
 
 // ============================================================================
 // 2. FUNGSI ASYNC (SIAP INTEGRASI SUPABASE)
@@ -130,7 +131,7 @@ async function logoutAdmin() {
 // 3. LOGIKA HALAMAN PUBLIK (index.html)
 // ============================================================================
 
-function openDetailModal(item) {
+function openDetailModal(item, trigger) {
   const modal = document.getElementById('detail-modal');
   const modalImage = document.getElementById('modal-image');
   const modalCategory = document.getElementById('modal-category');
@@ -139,7 +140,9 @@ function openDetailModal(item) {
 
   if (!modal) return;
 
+  lastModalTrigger = trigger || document.activeElement;
   modalImage.src = item.image_url || FALLBACK_IMAGE;
+  modalImage.alt = item.title;
   modalImage.onerror = function () {
     this.onerror = null;
     this.src = FALLBACK_IMAGE;
@@ -148,13 +151,23 @@ function openDetailModal(item) {
   modalTitle.textContent = item.title;
   modalContent.textContent = item.content;
   modal.classList.remove('hidden');
+  document.body.classList.add('modal-open');
+
+  const closeBtn = document.getElementById('close-modal-btn');
+  if (closeBtn) closeBtn.focus();
 }
 
 function closeDetailModal() {
   const modal = document.getElementById('detail-modal');
-  if (modal) {
-    modal.classList.add('hidden');
+  if (!modal || modal.classList.contains('hidden')) return;
+
+  modal.classList.add('hidden');
+  document.body.classList.remove('modal-open');
+
+  if (lastModalTrigger && document.contains(lastModalTrigger)) {
+    lastModalTrigger.focus();
   }
+  lastModalTrigger = null;
 }
 
 async function renderPublicPortfolio() {
@@ -167,6 +180,9 @@ async function renderPublicPortfolio() {
   items.forEach((item) => {
     const card = document.createElement('article');
     card.className = 'card portfolio-card';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `Buka detail: ${item.title}`);
 
     const thumbWrap = document.createElement('div');
     thumbWrap.className = 'portfolio-thumb-wrap';
@@ -180,23 +196,50 @@ async function renderPublicPortfolio() {
     };
     thumbWrap.appendChild(img);
 
-    const dateEl = document.createElement('p');
-    dateEl.className = 'portfolio-date';
-    dateEl.textContent = 'On 14. Dec, 2026.';
+    const meta = document.createElement('div');
+    meta.className = 'portfolio-meta';
+
+    const category = document.createElement('span');
+    category.className = 'portfolio-category';
+    category.textContent = item.category;
+
+    const openIcon = document.createElement('span');
+    openIcon.className = 'portfolio-open';
+    openIcon.setAttribute('aria-hidden', 'true');
+    openIcon.textContent = '↗';
+
+    meta.append(category, openIcon);
 
     const title = document.createElement('h3');
     title.textContent = item.title;
 
+    const excerpt = document.createElement('p');
+    excerpt.className = 'portfolio-excerpt';
+    excerpt.textContent = item.summary || '';
+
     const footer = document.createElement('div');
     footer.className = 'portfolio-card-footer';
-    const catSpan = document.createElement('span');
-    catSpan.textContent = item.category;
-    const arrowSpan = document.createElement('span');
-    arrowSpan.textContent = '→';
-    footer.append(catSpan, arrowSpan);
 
-    card.append(thumbWrap, dateEl, title, footer);
-    card.addEventListener('click', () => openDetailModal(item));
+    const action = document.createElement('span');
+    action.textContent = 'Baca Detail';
+
+    const arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '→';
+
+    footer.append(action, arrow);
+
+    card.append(thumbWrap, meta, title, excerpt, footer);
+
+    const activate = () => openDetailModal(item, card);
+    card.addEventListener('click', activate);
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        activate();
+      }
+    });
+
     grid.appendChild(card);
   });
 }
@@ -213,7 +256,12 @@ async function renderAdminList() {
   listEl.innerHTML = '';
 
   if (items.length === 0) {
-    listEl.innerHTML = '<p>Belum ada konten.</p>';
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.innerHTML =
+      '<span class="empty-mark" aria-hidden="true">+</span>' +
+      '<p>Belum ada konten.<span>Tambahkan konten pertama lewat form CREATE.</span></p>';
+    listEl.appendChild(empty);
     return;
   }
 
@@ -238,6 +286,9 @@ async function renderAdminList() {
     deleteBtn.className = 'btn btn-danger';
     deleteBtn.textContent = 'Hapus';
     deleteBtn.addEventListener('click', async () => {
+      const confirmed = window.confirm(`Hapus "${item.title}"? Tindakan ini tidak bisa dibatalkan.`);
+      if (!confirmed) return;
+
       await deletePortfolio(item.id);
       await renderAdminList();
     });
@@ -282,6 +333,83 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (detailModal) {
     detailModal.addEventListener('click', (e) => {
       if (e.target === detailModal) closeDetailModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (detailModal.classList.contains('hidden')) return;
+
+      if (e.key === 'Escape') {
+        closeDetailModal();
+        return;
+      }
+
+      if (e.key !== 'Tab') return;
+
+      const focusables = detailModal.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
+  // Newsletter demo: beri umpan balik jujur, jangan pura-pura berhasil.
+  const newsletterForm = document.getElementById('newsletter-form');
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = document.getElementById('newsletter-status');
+      if (status) {
+        status.textContent = 'Belum terhubung ke layanan email. Hubungi via Instagram untuk kontak.';
+        status.classList.add('is-active');
+      }
+      newsletterForm.reset();
+    });
+  }
+
+  // Scrollspy ringan untuk tab navigasi yang menunjuk ke section halaman ini.
+  const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const navSections = navAnchors
+    .map((anchor) => document.querySelector(anchor.getAttribute('href')))
+    .filter(Boolean);
+
+  if (navSections.length > 0 && 'IntersectionObserver' in window) {
+    const setActiveNav = (id) => {
+      navAnchors.forEach((anchor) => {
+        const isActive = anchor.getAttribute('href') === `#${id}`;
+        anchor.classList.toggle('is-active', isActive);
+        if (isActive) {
+          anchor.setAttribute('aria-current', 'page');
+        } else {
+          anchor.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visible) setActiveNav(visible.target.id);
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: [0, 0.25, 0.5] }
+    );
+
+    navSections.forEach((section) => observer.observe(section));
+    navAnchors.forEach((anchor) => {
+      anchor.addEventListener('click', () => setActiveNav(anchor.getAttribute('href').slice(1)));
     });
   }
 

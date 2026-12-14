@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Admin Mini CMS Quasitor Nexus untuk mengelola konten newsroom." />
+  <meta name="theme-color" content="#4F35F3" />
   <title>Admin Mini CMS — Quasitor Nexus</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%234F35F3'/%3E%3Cpath d='M9 3h6v6h6v6h-6v6H9v-6H3V9h6z' fill='white'/%3E%3C/svg%3E"
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -31,12 +37,24 @@
       <ul class="nav-links">
         <li><a href="index.html">PORTFOLIO</a></li>
         <li><a href="index.html#portfolio-section">NEWSROOM</a></li>
-        <li><a href="admin.html" class="is-active">ADMIN</a></li>
+        <li><a href="admin.html" class="is-active" aria-current="page">ADMIN</a></li>
       </ul>
 
       <div class="nav-right">
         <a href="index.html" class="btn btn-primary btn-sm nav-cta">LIHAT SITUS &rarr;</a>
-        <span class="nav-grid" aria-hidden="true">&#8942;&#8942;&#8942;</span>
+        <span class="nav-grid" aria-hidden="true">
+          <svg viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="3" cy="3" r="1.6" />
+            <circle cx="9" cy="3" r="1.6" />
+            <circle cx="15" cy="3" r="1.6" />
+            <circle cx="3" cy="9" r="1.6" />
+            <circle cx="9" cy="9" r="1.6" />
+            <circle cx="15" cy="9" r="1.6" />
+            <circle cx="3" cy="15" r="1.6" />
+            <circle cx="9" cy="15" r="1.6" />
+            <circle cx="15" cy="15" r="1.6" />
+          </svg>
+        </span>
       </div>
     </div>
   </nav>
@@ -45,13 +63,6 @@
   <div class="marquee" aria-label="Status console">
     <div class="marquee-track">
       <div class="marquee-group">
-        <span>&bull; ADMIN CONSOLE</span>
-        <span>&bull; MINI CMS</span>
-        <span>&bull; TAMBAH KONTEN</span>
-        <span>&bull; HAPUS KONTEN</span>
-        <span>&bull; KEMBALI KE PORTOFOLIO</span>
-      </div>
-      <div class="marquee-group" aria-hidden="true">
         <span>&bull; ADMIN CONSOLE</span>
         <span>&bull; MINI CMS</span>
         <span>&bull; TAMBAH KONTEN</span>
@@ -75,15 +86,16 @@
         <form id="login-form">
           <div class="form-group">
             <label for="login-email">EMAIL</label>
-            <input type="email" id="login-email" required placeholder="admin@example.com" />
+            <input type="email" id="login-email" required autocomplete="username" placeholder="admin@example.com" />
           </div>
           <div class="form-group">
             <label for="login-password">PASSWORD</label>
-            <input type="password" id="login-password" required placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" />
+            <input type="password" id="login-password" required autocomplete="current-password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" />
           </div>
-          <p id="login-error" class="error-text hidden"></p>
+          <p id="login-error" class="error-text hidden" role="alert" aria-live="polite"></p>
           <button type="submit" id="login-submit-btn" class="btn btn-primary">MASUK &rarr;</button>
         </form>
+        <p class="form-note">Mode demo &mdash; gunakan email &amp; password apa pun. Sesi disimpan di browser.</p>
         <p class="back-link-wrap">
           <a href="index.html" class="cta-line-link">&larr; KEMBALI KE PORTOFOLIO</a>
         </p>
